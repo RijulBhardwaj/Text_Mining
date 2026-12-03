@@ -1,22 +1,49 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="logo" width="120" height="120">
+<table>
+<tr>
+<td width="170" align="center"><img src="assets/mascot.svg" width="140" alt="Cartoon mole in a miner helmet with a lamp, holding a pickaxe next to an Aa gem."></td>
+<td>
+<h1>Text Mining Toolkit</h1>
+<b>One notebook that walks raw text through cleaning, tokenisation,</b><br>
+<b>stemming, TF-IDF, entities and sentiment.</b>
+</td>
+</tr>
+</table>
 
-# Text Mining Toolkit
+<p align="center">
+<a href="#quickstart"><img src="https://img.shields.io/badge/QUICK_START-RUN_IT-22C55E?style=for-the-badge&labelColor=0D1117" alt="QUICK START: RUN IT"></a>
+<img src="https://img.shields.io/badge/PYTHON-3.X-3776AB?style=for-the-badge&labelColor=0D1117" alt="PYTHON: 3.X">
+<a href="https://colab.research.google.com/github/RijulBhardwaj/Text_Mining/blob/main/text_mining.ipynb"><img src="https://img.shields.io/badge/OPEN_IN-COLAB-F9AB00?style=for-the-badge&labelColor=0D1117" alt="OPEN IN: COLAB"></a>
+<img src="https://img.shields.io/badge/NLP-NLTK_%2B_SPACY-09A3D5?style=for-the-badge&labelColor=0D1117" alt="NLP: NLTK + SPACY">
+<img src="https://img.shields.io/badge/STACK-TF--IDF_%2B_VADER-F7931E?style=for-the-badge&labelColor=0D1117" alt="STACK: TF-IDF + VADER">
+</p>
+<p align="center">
+<img src="https://img.shields.io/badge/NLTK-154F3C?style=flat" alt="NLTK">
+<img src="https://img.shields.io/badge/spaCy-09A3D5?style=flat&logo=spacy&logoColor=white" alt="spaCy">
+<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+<img src="https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white" alt="pandas">
+<img src="https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white" alt="Jupyter">
+<img src="https://img.shields.io/badge/Colab-F9AB00?style=flat&logo=googlecolab&logoColor=black" alt="Colab">
+</p>
+<!-- LIVE_DEMO -->
 
-**A hands-on notebook that walks raw text through cleaning, tokenization, stop-word removal, stemming and lemmatization, Bag-of-Words and TF-IDF, entity extraction and sentiment, using NLTK, spaCy and scikit-learn.**
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=jupyter+notebook+text_mining.ipynb" alt="Animated terminal line typing: jupyter notebook text_mining.ipynb">
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RijulBhardwaj/Text_Mining/blob/main/text_mining.ipynb)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK-NLP-154f3c)
-![spaCy](https://img.shields.io/badge/spaCy-en__core__web__sm-09A3D5?logo=spacy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?logo=scikitlearn&logoColor=white)
+<img src="assets/story.svg" width="100%" alt="Comic strip: a mole miner faces noisy raw text, cleans and tokenises it into TF-IDF, and ends up with one notebook using NLTK, spaCy and scikit-learn.">
 
 <p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
 
 <img src="assets/banner.svg" alt="Text Mining Toolkit: clean, tokenize, stem and lemmatize, then Bag-of-Words and TF-IDF, with entities and sentiment, in one notebook." width="900">
 
 </div>
+
+## 📰 News
+
+- **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
+- **2026-12-03**: README rewritten to match the actual notebook; requirements added (PR #1).
+- **2025-06-05**: Repository created; notebook uploaded.
+
 
 ## Features
 
