@@ -1,0 +1,7 @@
+nltk
+spacy
+scikit-learn
+pandas
+matplotlib
+wordcloud
+docx2txt
