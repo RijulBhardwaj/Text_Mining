@@ -14,6 +14,8 @@
 
 <p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
 
+<img src="assets/banner.svg" alt="Text Mining Toolkit: clean, tokenize, stem and lemmatize, then Bag-of-Words and TF-IDF, with entities and sentiment, in one notebook." width="900">
+
 </div>
 
 ## Features
