@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" alt="logo" width="120" height="120">
+
 # Text Mining Toolkit
 
 **A hands-on notebook that walks raw text through cleaning, tokenization, stop-word removal, stemming and lemmatization, Bag-of-Words and TF-IDF, entity extraction and sentiment, using NLTK, spaCy and scikit-learn.**
@@ -10,9 +12,13 @@
 ![spaCy](https://img.shields.io/badge/spaCy-en__core__web__sm-09A3D5?logo=spacy&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?logo=scikitlearn&logoColor=white)
 
+<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
+
 </div>
 
-## What the notebook covers (`text_mining.ipynb`)
+## Features
+
+Covered in `text_mining.ipynb`:
 
 - **Cleaning**: lowercase, URL removal, punctuation and digit removal, whitespace normalisation with `re` and `str.translate`.
 - **Tokenization**: sentence and word tokens, NLTK versus spaCy side by side.
@@ -23,7 +29,7 @@
 - **Sentiment**: NLTK VADER on example sentences.
 - **Word cloud** of the cleaned text.
 
-## Pipeline
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -58,7 +64,7 @@ text_mining.ipynb   the notebook (all code)
 requirements.txt
 ```
 
-## Scope
+## Results
 
 This is a tutorial-style notebook on built-in sample text, so it reports no benchmark metrics. Earlier versions of this README listed Word2Vec/GloVe, LDA topic modeling, K-means clustering and a classifier; those are not in the notebook and are on the roadmap instead.
 
