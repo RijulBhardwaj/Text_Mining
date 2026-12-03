@@ -1,92 +1,78 @@
-# Text_Mining
+<div align="center">
 
-# 🧠 Text Mining Toolkit
+<img src="assets/logo.svg" alt="logo" width="120" height="120">
 
-A comprehensive project for performing **Text Mining** and **Natural Language Processing (NLP)** tasks using Python. This toolkit covers end-to-end processes from preprocessing raw text data to extracting insights using machine learning models and NLP techniques.
+# Text Mining Toolkit
 
----
+**A hands-on notebook that walks raw text through cleaning, tokenization, stop-word removal, stemming and lemmatization, Bag-of-Words and TF-IDF, entity extraction and sentiment, using NLTK, spaCy and scikit-learn.**
 
-## 🚀 Features
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RijulBhardwaj/Text_Mining/blob/main/text_mining.ipynb)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![NLTK](https://img.shields.io/badge/NLTK-NLP-154f3c)
+![spaCy](https://img.shields.io/badge/spaCy-en__core__web__sm-09A3D5?logo=spacy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?logo=scikitlearn&logoColor=white)
 
-- 🔤 Text Preprocessing (tokenization, stopword removal, stemming, lemmatization)
-- 📊 Text Representation (Bag-of-Words, TF-IDF, Word2Vec, GloVe)
-- 📈 Exploratory Text Analysis (word clouds, frequency plots, n-grams)
-- 🏷️ Text Classification (sentiment analysis, spam detection)
-- 📚 Topic Modeling with LDA
-- 🧠 Document Clustering with K-means
-- 💬 Named Entity Recognition & POS Tagging (using spaCy)
-- 🛠️ Tools: `NLTK`, `spaCy`, `scikit-learn`, `gensim`, `matplotlib`, `seaborn`
+<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
 
----
+<img src="assets/banner.svg" alt="Text Mining Toolkit: clean, tokenize, stem and lemmatize, then Bag-of-Words and TF-IDF, with entities and sentiment, in one notebook." width="900">
 
-## 📁 Project Structure
+</div>
 
-text-mining/
-├── data/ # Sample datasets (e.g., news, IMDb, tweets)
-├── notebooks/ # Jupyter notebooks for different modules
-├── src/ # Python scripts for reusable functions
-├── requirements.txt # Required dependencies
-└── README.md # Project overview
+## Features
 
-yaml
-Copy
-Edit
+Covered in `text_mining.ipynb`:
 
----
+- **Cleaning**: lowercase, URL removal, punctuation and digit removal, whitespace normalisation with `re` and `str.translate`.
+- **Tokenization**: sentence and word tokens, NLTK versus spaCy side by side.
+- **Stop words**: NLTK list versus spaCy `is_stop`, word-frequency counts with `Counter`.
+- **Stemming and lemmatization**: `PorterStemmer`, `WordNetLemmatizer`, spaCy lemmas.
+- **Vectorization**: `CountVectorizer` (Bag-of-Words) and `TfidfVectorizer`, shown as DataFrames.
+- **Linguistic features**: POS tags, noun chunks, named entities (spaCy).
+- **Sentiment**: NLTK VADER on example sentences.
+- **Word cloud** of the cleaned text.
 
-## 📌 Use Cases
+## Architecture
 
-- Customer review analysis
-- News classification and summarization
-- Topic discovery in large document sets
-- Social media sentiment tracking
+```mermaid
+flowchart LR
+  A[Raw text] --> B[Clean: lower, URLs, punctuation, digits]
+  B --> C[Sentence + word tokens]
+  C --> D[Stop words]
+  D --> E[Stem / lemmatize]
+  E --> F[BoW / TF-IDF]
+  C --> G[POS, noun chunks, NER]
+  B --> H[VADER sentiment]
+  E --> I[Word cloud]
+```
 
----
+## Quickstart
 
-## 📦 Installation
+Easiest: click the **Open in Colab** badge and run all cells (the first cell installs the libraries).
+
+Locally:
 
 ```bash
-git clone https://github.com/yourusername/text-mining.git
-cd text-mining
-pip install -r requirements.txt
-🧪 Getting Started
-Launch any notebook from the notebooks/ folder to try out preprocessing, classification, or clustering:
+pip install -r requirements.txt jupyter
+python -m spacy download en_core_web_sm
+jupyter notebook text_mining.ipynb
+```
 
-bash
-Copy
-Edit
-jupyter notebook
-🧠 Example Notebooks
-Notebook	Description
-text_preprocessing.ipynb	Basic preprocessing of raw text
-tfidf_classification.ipynb	TF-IDF with logistic regression
-lda_topic_modeling.ipynb	Discovering latent topics
-kmeans_clustering.ipynb	Grouping similar documents
-ner_spacy.ipynb	Named entity recognition with spaCy
+The notebook downloads the NLTK data it needs (`punkt`, `stopwords`, `wordnet`, `vader_lexicon` and friends) on first run. It works on short built-in sample strings; no dataset is required.
 
-✅ Dependencies
-All packages are listed in requirements.txt, including:
+## Project structure
 
-nltk
+```
+text_mining.ipynb   the notebook (all code)
+requirements.txt
+```
 
-spacy
+## Results
 
-gensim
+This is a tutorial-style notebook on built-in sample text, so it reports no benchmark metrics. Earlier versions of this README listed Word2Vec/GloVe, LDA topic modeling, K-means clustering and a classifier; those are not in the notebook and are on the roadmap instead.
 
-scikit-learn
+## Roadmap
 
-matplotlib
-
-seaborn
-
-wordcloud
-
-To install manually:
-
-bash
-Copy
-Edit
-pip install nltk spacy gensim scikit-learn matplotlib seaborn wordcloud
-📜 License
-This project is licensed under the MIT License. Feel free to use, modify, and share it.
-
+- Run on a real corpus (news or reviews) and keep the data under `data/`.
+- Topic modeling (LDA) and document clustering (K-means).
+- Text classification (sentiment or spam) with evaluation.
+- Word embeddings (Word2Vec, GloVe).
