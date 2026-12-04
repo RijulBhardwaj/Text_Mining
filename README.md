@@ -1,105 +1,50 @@
 <div align="center">
 
-<table>
-<tr>
-<td width="170" align="center"><img src="assets/mascot.svg" width="140" alt="Cartoon mole in a miner helmet with a lamp, holding a pickaxe next to an Aa gem."></td>
-<td>
-<h1>Text Mining Toolkit</h1>
-<b>One notebook that walks raw text through cleaning, tokenisation,</b><br>
-<b>stemming, TF-IDF, entities and sentiment.</b>
-</td>
-</tr>
-</table>
+<img src="assets/mascot.svg" width="120" alt="Mole miner mascot">
 
-<p align="center">
-<a href="#quickstart"><img src="https://img.shields.io/badge/QUICK_START-RUN_IT-22C55E?style=for-the-badge&labelColor=0D1117" alt="QUICK START: RUN IT"></a>
-<img src="https://img.shields.io/badge/PYTHON-3.X-3776AB?style=for-the-badge&labelColor=0D1117" alt="PYTHON: 3.X">
-<a href="https://colab.research.google.com/github/RijulBhardwaj/Text_Mining/blob/main/text_mining.ipynb"><img src="https://img.shields.io/badge/OPEN_IN-COLAB-F9AB00?style=for-the-badge&labelColor=0D1117" alt="OPEN IN: COLAB"></a>
-<img src="https://img.shields.io/badge/NLP-NLTK_%2B_SPACY-09A3D5?style=for-the-badge&labelColor=0D1117" alt="NLP: NLTK + SPACY">
-<img src="https://img.shields.io/badge/STACK-TF--IDF_%2B_VADER-F7931E?style=for-the-badge&labelColor=0D1117" alt="STACK: TF-IDF + VADER">
-</p>
-<p align="center">
-<img src="https://img.shields.io/badge/NLTK-154F3C?style=flat" alt="NLTK">
-<img src="https://img.shields.io/badge/spaCy-09A3D5?style=flat&logo=spacy&logoColor=white" alt="spaCy">
-<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white" alt="scikit-learn">
-<img src="https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white" alt="pandas">
-<img src="https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white" alt="Jupyter">
-<img src="https://img.shields.io/badge/Colab-F9AB00?style=flat&logo=googlecolab&logoColor=black" alt="Colab">
-</p>
-<!-- LIVE_DEMO -->
+# Review Insights
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=jupyter+notebook+text_mining.ipynb" alt="Animated terminal line typing: jupyter notebook text_mining.ipynb">
-
-<img src="assets/story.svg" width="100%" alt="Comic strip: a mole miner faces noisy raw text, cleans and tokenises it into TF-IDF, and ends up with one notebook using NLTK, spaCy and scikit-learn.">
-
-<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
-
-<img src="assets/banner.svg" alt="Text Mining Toolkit: clean, tokenize, stem and lemmatize, then Bag-of-Words and TF-IDF, with entities and sentiment, in one notebook." width="900">
+**Turn a pile of customer reviews, survey answers or support tickets into themes and sentiment, with no API key.**
 
 </div>
 
-## 📰 News
-
-- **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
-- **2026-12-03**: README rewritten to match the actual notebook; requirements added (PR #1).
-- **2025-06-05**: Repository created; notebook uploaded.
-
+## Problem and audience
+Product, support and research teams have thousands of free-text comments and no time to read them. Upload a CSV, pick the text column, and get top terms, sentiment, topics with representative quotes, keyword search, a time trend and a per-row CSV export.
 
 ## Features
+- Input: bundled sample, your own CSV (choose text, optional rating and date columns), or a runtime download from huggingface.co.
+- Cleaning (from the original notebook): lowercase, strip URLs/HTML/digits/punctuation.
+- Top words, bigrams, trigrams (by number of reviews mentioning them) and a word cloud.
+- Sentiment with the VADER lexicon (no torch, no downloads).
+- Topics: NMF on TF-IDF (scikit-learn), top words, share, mean sentiment/rating, and the 3 most representative reviews per topic.
+- Keyword search (all terms must match), sentiment/volume trend by day/week/month/quarter when dates exist.
+- CSV export with `sentiment`, `sentiment_label`, `topic`, `topic_label` per row, plus your original columns.
+- Optional AI summary per topic: paste an Anthropic (default `claude-sonnet-5-5`, cheap `claude-haiku-5-5`) or OpenAI key in the sidebar, or set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in Streamlit secrets. Without a key the button shows a message and nothing else changes. Keys are never stored.
 
-Covered in `text_mining.ipynb`:
+## How it works
+`reviewinsights/` holds the logic (`textprep`, `terms`, `sentiment`, `topics`, `search`, `pipeline`, `data`, `llm`); `streamlit_app.py` is a thin UI. The original `text_mining.ipynb` (NLTK/spaCy walkthrough on toy text) is kept for reference and is not needed to run the app.
 
-- **Cleaning**: lowercase, URL removal, punctuation and digit removal, whitespace normalisation with `re` and `str.translate`.
-- **Tokenization**: sentence and word tokens, NLTK versus spaCy side by side.
-- **Stop words**: NLTK list versus spaCy `is_stop`, word-frequency counts with `Counter`.
-- **Stemming and lemmatization**: `PorterStemmer`, `WordNetLemmatizer`, spaCy lemmas.
-- **Vectorization**: `CountVectorizer` (Bag-of-Words) and `TfidfVectorizer`, shown as DataFrames.
-- **Linguistic features**: POS tags, noun chunks, named entities (spaCy).
-- **Sentiment**: NLTK VADER on example sentences.
-- **Word cloud** of the cleaned text.
+## Metrics (reproduce: `python scripts/evaluate.py`, output in `data/metrics.json`)
+Measured on the bundled sample: 2,000 Amazon product reviews, 400 per star rating.
+- VADER vs star ratings: Spearman rho 0.56 between compound score and stars. Positive (4-5 stars) vs negative (1-2 stars) classification accuracy 75.3% on the 1,600 non-3-star reviews (chance is 50%). Mean compound by star: 1: -0.14, 2: +0.04, 3: +0.22, 4: +0.57, 5: +0.67. VADER is weakest on 1-2 star reviews that use mild or sarcastic language.
+- Topic coherence (NPMI, document co-occurrence on the same corpus, top 10 words): k=3 0.014, k=4 0.054, k=5 0.031, k=6 -0.013, k=8 -0.081, k=10 -0.059. A random set of 10 frequent words scores about -0.40 (k=6 baseline), so topics are better than random but coherence is modest: short reviews on many product types give diffuse topics. Treat topics as exploration aids; k=4 to 5 scored best here.
 
-## Architecture
+## Limitations
+- Sample data has no dates, so the trend view needs your own dated CSV.
+- English only; VADER is a general lexicon and misses domain slang and sarcasm. The rating check assumes a 1-5 scale.
+- NMF topics are fixed in number, may mix themes, and the "product, received, time" style topic collects generic complaint language.
+- Analysis uses up to 20,000 rows (random subsample beyond that).
+- AI summaries send topic words and 3 review excerpts to the provider you choose.
 
-```mermaid
-flowchart LR
-  A[Raw text] --> B[Clean: lower, URLs, punctuation, digits]
-  B --> C[Sentence + word tokens]
-  C --> D[Stop words]
-  D --> E[Stem / lemmatize]
-  E --> F[BoW / TF-IDF]
-  C --> G[POS, noun chunks, NER]
-  B --> H[VADER sentiment]
-  E --> I[Word cloud]
+## Run locally
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+python -m pytest
 ```
 
-## Quickstart
+## Deploy
+share.streamlit.io: select this repo, branch, main file `streamlit_app.py`. Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
 
-Easiest: click the **Open in Colab** badge and run all cells (the first cell installs the libraries).
-
-Locally:
-
-```bash
-pip install -r requirements.txt jupyter
-python -m spacy download en_core_web_sm
-jupyter notebook text_mining.ipynb
-```
-
-The notebook downloads the NLTK data it needs (`punkt`, `stopwords`, `wordnet`, `vader_lexicon` and friends) on first run. It works on short built-in sample strings; no dataset is required.
-
-## Project structure
-
-```
-text_mining.ipynb   the notebook (all code)
-requirements.txt
-```
-
-## Results
-
-This is a tutorial-style notebook on built-in sample text, so it reports no benchmark metrics. Earlier versions of this README listed Word2Vec/GloVe, LDA topic modeling, K-means clustering and a classifier; those are not in the notebook and are on the roadmap instead.
-
-## Roadmap
-
-- Run on a real corpus (news or reviews) and keep the data under `data/`.
-- Topic modeling (LDA) and document clustering (K-means).
-- Text classification (sentiment or spam) with evaluation.
-- Word embeddings (Word2Vec, GloVe).
+## Data licence
+`data/sample_reviews.csv` is a sample of [SetFit/amazon_reviews_multi_en](https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en) (Apache-2.0).
