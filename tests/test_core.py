@@ -11,7 +11,9 @@ def synth(n=120):
     rows = []
     for i in range(n):
         g = [a, b, c][i % 3]
-        rows.append({"txt": g[i % 2] + f" item{i % 7}", "stars": [5, 1, 4][i % 3], "when": f"2024-{1 + i % 6:02d}-15"})
+        rows.append(
+            {"txt": g[i % 2] + f" item{i % 7}", "stars": [5, 1, 4][i % 3], "when": f"2024-{1 + i % 6:02d}-15"}
+        )
     return pd.DataFrame(rows)
 
 
@@ -47,7 +49,11 @@ def test_topics_recover_themes():
     df = synth()
     A = pipeline.analyse(df, "txt", "stars", "when", k=3)
     words = [set(w) for w in A.model.top_words]
-    assert any("battery" in w for w in words) and any("shipping" in w or "damaged" in w for w in words) and any("screen" in w or "display" in w for w in words)
+    assert (
+        any("battery" in w for w in words)
+        and any("shipping" in w or "damaged" in w for w in words)
+        and any("screen" in w or "display" in w for w in words)
+    )
     assert -1 <= A.model.coherence <= 1
     assert A.topic_table.reviews.sum() == len(A.df)
     assert len(A.topic_table.examples.iloc[0]) == 3
@@ -84,8 +90,13 @@ class FakeAnthropic:
     class messages:
         @staticmethod
         def create(**kw):
-            class B: type = "text"; text = "Battery theme."
-            class R: content = [B()]
+            class B:
+                type = "text"
+                text = "Battery theme."
+
+            class R:
+                content = [B()]
+
             return R()
 
 

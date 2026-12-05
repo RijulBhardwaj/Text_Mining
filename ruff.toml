@@ -1,0 +1,9 @@
+line-length = 110
+target-version = "py313"
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+
+# E501: long regex lexicons and docstrings; the formatter wraps code at 110.
+ignore = ["E501"]

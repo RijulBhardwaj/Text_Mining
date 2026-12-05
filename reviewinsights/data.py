@@ -1,4 +1,5 @@
 """Data loading: bundled sample, uploaded CSV, optional runtime download from Hugging Face."""
+
 import io
 from pathlib import Path
 
@@ -20,9 +21,9 @@ def read_upload(file_or_bytes) -> pd.DataFrame:
         except UnicodeDecodeError:
             continue
         except pd.errors.EmptyDataError:
-            raise ValueError("The file is empty.")
+            raise ValueError("The file is empty.") from None
         except Exception as e:
-            raise ValueError(f"Could not parse the file as CSV: {e}")
+            raise ValueError(f"Could not parse the file as CSV: {e}") from e
     raise ValueError("Could not decode the file.")
 
 
@@ -44,6 +45,15 @@ def guess_columns(df: pd.DataFrame) -> dict:
     obj = [c for c in df.columns if pd.api.types.is_string_dtype(df[c]) or df[c].dtype == object]
     text = max(obj, key=lambda c: df[c].astype(str).str.len().mean()) if obj else df.columns[0]
     low = {c: str(c).lower() for c in df.columns}
-    rating = next((c for c in df.columns if any(k in low[c] for k in ("rating", "star", "score")) and pd.api.types.is_numeric_dtype(df[c])), None)
-    date = next((c for c in df.columns if any(k in low[c] for k in ("date", "time", "created")) and c != text), None)
+    rating = next(
+        (
+            c
+            for c in df.columns
+            if any(k in low[c] for k in ("rating", "star", "score")) and pd.api.types.is_numeric_dtype(df[c])
+        ),
+        None,
+    )
+    date = next(
+        (c for c in df.columns if any(k in low[c] for k in ("date", "time", "created")) and c != text), None
+    )
     return {"text": text, "rating": rating, "date": date}

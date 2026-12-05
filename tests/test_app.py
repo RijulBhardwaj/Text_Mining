@@ -13,8 +13,8 @@ def run():
 
 def test_boot_with_sample():
     at = run()
-    assert len(at.metric) == 4 and at.metric[0].value == "2,000"
-    assert len(at.tabs) == 6
+    assert len(at.metric) >= 4 and at.metric[0].value == "2,000"
+    assert len(at.tabs) == 8
 
 
 def test_topic_slider_and_ai_without_key():
@@ -31,3 +31,8 @@ def test_search_tab():
     at.text_input[0].set_value("battery").run()
     assert not at.exception
     assert any("matching reviews" in m.value for m in at.markdown)
+
+
+def test_new_tabs_present():
+    at = run()
+    assert len(at.tabs) == 8

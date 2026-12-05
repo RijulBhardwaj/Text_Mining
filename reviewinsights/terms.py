@@ -1,8 +1,27 @@
 """Top terms, n-grams, word cloud."""
-import pandas as pd
-from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS
 
-EXTRA_STOP = {"just", "really", "like", "don", "didn", "doesn", "ve", "ll", "isn", "wasn", "bought", "buy", "one", "get", "got", "use", "used"}
+import pandas as pd
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
+
+EXTRA_STOP = {
+    "just",
+    "really",
+    "like",
+    "don",
+    "didn",
+    "doesn",
+    "ve",
+    "ll",
+    "isn",
+    "wasn",
+    "bought",
+    "buy",
+    "one",
+    "get",
+    "got",
+    "use",
+    "used",
+}
 STOP = sorted(set(ENGLISH_STOP_WORDS) | EXTRA_STOP)
 
 
@@ -27,5 +46,16 @@ def wordcloud_image(clean_texts, max_words: int = 80):
     from wordcloud import WordCloud
 
     text = " ".join(clean_texts)
-    return WordCloud(width=900, height=400, background_color="white", stopwords=set(STOP), max_words=max_words,
-                     collocations=False, colormap="viridis").generate(text).to_image()
+    return (
+        WordCloud(
+            width=900,
+            height=400,
+            background_color="white",
+            stopwords=set(STOP),
+            max_words=max_words,
+            collocations=False,
+            colormap="viridis",
+        )
+        .generate(text)
+        .to_image()
+    )

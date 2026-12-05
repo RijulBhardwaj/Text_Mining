@@ -1,4 +1,5 @@
 """Keyword search and time trend."""
+
 import re
 
 import pandas as pd

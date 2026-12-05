@@ -1,0 +1,47 @@
+{
+  "dataset": "data/sample_reviews.csv (2000 Amazon reviews, 400 per star)",
+  "vader": {
+    "n": 2000,
+    "n_polar": 1600,
+    "binary_accuracy": 0.7525,
+    "binary_accuracy_decided_only": 0.7542662116040956,
+    "spearman_rho": 0.5612583883874582,
+    "mean_compound_by_star": {
+      "1": -0.138,
+      "2": 0.039,
+      "3": 0.222,
+      "4": 0.568,
+      "5": 0.667
+    },
+    "seconds": 2.63
+  },
+  "distilbert_sst2_onnx_int8": {
+    "n": 2000,
+    "n_polar": 1600,
+    "binary_accuracy": 0.83375,
+    "binary_accuracy_decided_only": 0.8352130325814536,
+    "spearman_rho": 0.7067137082200075,
+    "mean_compound_by_star": {
+      "1": -0.879,
+      "2": -0.724,
+      "3": -0.504,
+      "4": 0.331,
+      "5": 0.739
+    },
+    "seconds_cpu": 54.9
+  },
+  "risk_at_risk_share_by_star": {
+    "1": 0.625,
+    "2": 0.165,
+    "3": 0.01,
+    "4": 0.0,
+    "5": 0.005
+  },
+  "urgent_share_by_star": {
+    "1": 0.035,
+    "2": 0.022,
+    "3": 0.01,
+    "4": 0.0,
+    "5": 0.005
+  }
+}

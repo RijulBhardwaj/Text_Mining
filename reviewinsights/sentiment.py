@@ -1,4 +1,5 @@
 """VADER lexicon sentiment (the notebook's technique, via the dependency-free vaderSentiment package)."""
+
 import pandas as pd
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
@@ -30,7 +31,9 @@ def evaluate_vs_stars(compound, stars) -> dict:
         "n": int(len(d)),
         "n_polar": int(len(polar)),
         "binary_accuracy": float((truth == pred).mean()) if len(polar) else float("nan"),
-        "binary_accuracy_decided_only": float(((decided.s >= 4) == (decided.c > 0)).mean()) if len(decided) else float("nan"),
+        "binary_accuracy_decided_only": float(((decided.s >= 4) == (decided.c > 0)).mean())
+        if len(decided)
+        else float("nan"),
         "spearman_rho": float(rho),
         "mean_compound_by_star": {int(k): round(float(v), 3) for k, v in d.groupby("s").c.mean().items()},
     }

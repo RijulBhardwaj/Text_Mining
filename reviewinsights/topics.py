@@ -1,4 +1,5 @@
 """NMF topic modelling on TF-IDF with top words, representative documents and NPMI coherence."""
+
 from dataclasses import dataclass
 
 import numpy as np
@@ -22,8 +23,13 @@ def fit_topics(clean_texts, k: int = 6, n_top: int = 10, seed: int = 0, min_df: 
     texts = list(clean_texts)
     if len(texts) < max(10, k):
         raise ValueError("Need at least 10 reviews (and more than k) for topic modelling.")
-    vec = TfidfVectorizer(stop_words=STOP, min_df=min_df if len(texts) >= 50 else 1, max_df=0.5,
-                          token_pattern=r"(?u)\b[a-z][a-z]+\b", sublinear_tf=True)
+    vec = TfidfVectorizer(
+        stop_words=STOP,
+        min_df=min_df if len(texts) >= 50 else 1,
+        max_df=0.5,
+        token_pattern=r"(?u)\b[a-z][a-z]+\b",
+        sublinear_tf=True,
+    )
     X = vec.fit_transform(texts)
     if X.shape[1] < k:
         raise ValueError("Vocabulary too small for that many topics; lower k.")
@@ -67,11 +73,18 @@ def topic_table(model: TopicModel, df: pd.DataFrame, n_docs: int = 3) -> pd.Data
     for t, words in enumerate(model.top_words):
         members = np.where(model.assignment == t)[0]
         order = members[np.argsort(model.doc_topic[members, t])[::-1]][:n_docs]
-        row = {"topic": t, "label": ", ".join(words[:3]), "reviews": int(len(members)),
-               "share": len(members) / max(len(df), 1), "top_words": ", ".join(words),
-               "examples": [df["text"].iloc[i] for i in order]}
+        row = {
+            "topic": t,
+            "label": ", ".join(words[:3]),
+            "reviews": int(len(members)),
+            "share": len(members) / max(len(df), 1),
+            "top_words": ", ".join(words),
+            "examples": [df["text"].iloc[i] for i in order],
+        }
         if "sentiment" in df:
-            row["mean_sentiment"] = float(df["sentiment"].iloc[members].mean()) if len(members) else float("nan")
+            row["mean_sentiment"] = (
+                float(df["sentiment"].iloc[members].mean()) if len(members) else float("nan")
+            )
         if "rating" in df:
             row["mean_rating"] = float(df["rating"].iloc[members].mean()) if len(members) else float("nan")
         rows.append(row)
