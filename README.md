@@ -6,12 +6,26 @@
 
 **Turn a pile of customer reviews, survey answers or support tickets into themes and sentiment, with no API key.**
 
+[![CI](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml) [![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
 </div>
+
+## Screenshots
+![Sentiment tab](docs/screenshots/sentiment.png)
+![Topics tab with share and top words](docs/screenshots/topics.png)
+![At-risk triage tab](docs/screenshots/at-risk.png)
+
+## Quick start
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+# open http://localhost:8501; the bundled 2,000-review sample loads by default
+```
 
 ## Problem and audience
 Product, support and research teams have thousands of free-text comments and no time to read them. Upload a CSV, pick the text column, and get top terms, sentiment, topics with representative quotes, keyword search, a time trend and a per-row CSV export.
 
-## Who it's for / business value
+## Who it's for
 A support or CX lead who gets hundreds of reviews or tickets a week. In one upload they see which themes move, how
 customers feel about price, quality, delivery and support, and a short triage queue of likely-to-churn or
 safety/legal reviews, instead of reading everything. Comparable commercial tools (MonkeyLearn, Thematic, Chattermill)
@@ -63,6 +77,9 @@ Aspect sentiment and theme alerts are covered by unit tests (synthetic data), no
 - Analysis uses up to 20,000 rows (random subsample beyond that).
 - AI summaries send topic words and 3 review excerpts to the provider you choose.
 
+## Tests
+`pip install -r requirements-dev.txt && python -m pytest -q -m "not network"` (21 tests plus 1 network test that downloads the transformer model) and `ruff check .`. CI runs the offline set.
+
 ## Run locally
 ```
 pip install -r requirements.txt
@@ -72,7 +89,7 @@ ruff check .
 ```
 
 ## Deploy
-share.streamlit.io: select this repo, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. The transformer engine downloads its model from huggingface.co on first use (needs outbound access; VADER works without it). Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py) (one tap). Manual: share.streamlit.io: select this repo, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. The transformer engine downloads its model from huggingface.co on first use (needs outbound access; VADER works without it). Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
 
-## Data licence
+## Data & licences
 `data/sample_reviews.csv` is a sample of [SetFit/amazon_reviews_multi_en](https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en) (Apache-2.0).
