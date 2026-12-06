@@ -4,6 +4,8 @@
 
 # Review Insights
 
+**Live app:** [https://rijulbhardwaj-text-mining-streamlit-app-ccr-89469e25-qxf-ommjmj.streamlit.app/](https://rijulbhardwaj-text-mining-streamlit-app-ccr-89469e25-qxf-ommjmj.streamlit.app/)
+
 **Turn a pile of customer reviews, survey answers or support tickets into themes and sentiment, with no API key.**
 
 [![CI](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml) [![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
