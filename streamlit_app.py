@@ -16,7 +16,7 @@ from reviewinsights import (
     terms,
 )
 
-st.set_page_config(page_title="Review Insights", page_icon="📝", layout="wide")
+st.set_page_config(page_title="Review Insights", page_icon=":material/rate_review:", layout="wide")
 st.title("Review Insights")
 st.caption(
     "Turn a pile of reviews, survey answers or support tickets into themes and sentiment. No API key needed."
@@ -228,7 +228,7 @@ with tabs[6]:
         st.subheader("Theme alerts (latest period vs earlier baseline)")
         al = alerts.theme_alerts(df, freq if freq in ("D", "W", "M", "Q") else "W")
         if al.empty:
-            st.success(
+            st.write(
                 "No theme spikes or sentiment drops in the latest period (needs 4+ periods of history)."
             )
         else:
