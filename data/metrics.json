@@ -1,0 +1,46 @@
+{
+  "dataset": "data/sample_reviews.csv (2000 Amazon reviews, 400 per star)",
+  "n_reviews": 2000,
+  "sentiment_vs_stars": {
+    "n": 2000,
+    "n_polar": 1600,
+    "binary_accuracy": 0.7525,
+    "binary_accuracy_decided_only": 0.7542662116040956,
+    "spearman_rho": 0.5612583883874582,
+    "mean_compound_by_star": {
+      "1": -0.138,
+      "2": 0.039,
+      "3": 0.222,
+      "4": 0.568,
+      "5": 0.667
+    }
+  },
+  "npmi_coherence_by_k": [
+    {
+      "k": 3,
+      "npmi_coherence": 0.0138
+    },
+    {
+      "k": 4,
+      "npmi_coherence": 0.0544
+    },
+    {
+      "k": 5,
+      "npmi_coherence": 0.0313
+    },
+    {
+      "k": 6,
+      "npmi_coherence": -0.0129
+    },
+    {
+      "k": 8,
+      "npmi_coherence": -0.0812
+    },
+    {
+      "k": 10,
+      "npmi_coherence": -0.0587
+    }
+  ],
+  "npmi_k6": -0.012878026895671899,
+  "npmi_random_frequent_word_baseline_k6": -0.39847737474543893
+}
