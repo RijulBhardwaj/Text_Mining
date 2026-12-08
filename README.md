@@ -12,52 +12,97 @@
 
 </div>
 
+## Overview
+
+Product, support and research teams have thousands of free-text comments and no time to read them. **Review Insights** takes a CSV of customer reviews, survey answers or support tickets and returns themes, sentiment, aspect scores, an at-risk triage queue and a per-row export, with no API key required. Data stays in your session, and it runs free on a laptop or Streamlit Community Cloud.
+
 ## Screenshots
+
 ![Sentiment tab](docs/screenshots/sentiment.png)
+
 ![Topics tab with share and top words](docs/screenshots/topics.png)
+
 ![At-risk triage tab](docs/screenshots/at-risk.png)
 
-## Quick start
-```
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-# open http://localhost:8501; the bundled 2,000-review sample loads by default
-```
-
-## Problem and audience
-Product, support and research teams have thousands of free-text comments and no time to read them. Upload a CSV, pick the text column, and get top terms, sentiment, topics with representative quotes, keyword search, a time trend and a per-row CSV export.
-
-## Who it's for
-A support or CX lead who gets hundreds of reviews or tickets a week. In one upload they see which themes move, how
-customers feel about price, quality, delivery and support, and a short triage queue of likely-to-churn or
-safety/legal reviews, instead of reading everything. Comparable commercial tools (MonkeyLearn, Thematic, Chattermill)
-are paid SaaS; this runs free on a laptop or Streamlit Community Cloud and keeps data in your session.
-
 ## Features
-- Sentiment engine switch: VADER (instant) or quantised DistilBERT-SST2 on CPU via ONNX (pinned revision, ~65 MB download once).
-- Aspect-based sentiment for price, quality, delivery, support (sentence-level).
-- At-risk / urgent tab: rule-based churn phrases, safety and legal terms, plus negativity and low rating; transparent flags.
-- Theme-trend alerts (volume spike / sentiment drop in the latest period vs baseline) when a date column exists.
-- Language detection per review with a warning when more than 10% is non-English.
-- Input: bundled sample, your own CSV (choose text, optional rating and date columns), or a runtime download from huggingface.co.
-- Cleaning (from the original notebook): lowercase, strip URLs/HTML/digits/punctuation.
-- Top words, bigrams, trigrams (by number of reviews mentioning them) and a word cloud.
-- Sentiment with the VADER lexicon (no torch, no downloads).
-- Topics: NMF on TF-IDF (scikit-learn), top words, share, mean sentiment/rating, and the 3 most representative reviews per topic.
-- Keyword search (all terms must match), sentiment/volume trend by day/week/month/quarter when dates exist.
-- CSV export with `sentiment`, `sentiment_label`, `topic`, `topic_label` per row, plus your original columns.
-- Optional AI summary per topic: paste an Anthropic (default `claude-sonnet-5-5`, cheap `claude-haiku-5-5`) or OpenAI key in the sidebar, or set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in Streamlit secrets. Without a key the button shows a message and nothing else changes. Keys are never stored.
+
+- **Two sentiment engines:** VADER (instant) or quantised DistilBERT-SST2 on CPU via ONNX (pinned revision, about 65 MB download once).
+- **Aspect-based sentiment** for price, quality, delivery and support (sentence-level).
+- **At-risk and urgent tab:** transparent rule-based flags for churn phrases, safety and legal terms, combined with negativity and low rating.
+- **Theme-trend alerts:** volume spike or sentiment drop in the latest period versus baseline when a date column exists.
+- **Language detection** per review, with a warning when more than 10% is non-English.
+- **Flexible input:** the bundled sample, your own CSV (choose the text column, plus optional rating and date columns), or a runtime download from huggingface.co.
+- **Text cleaning** carried over from the original notebook: lowercase, strip URLs, HTML, digits and punctuation.
+- **Top words, bigrams and trigrams** (by number of reviews mentioning them) and a word cloud.
+- **Topics:** NMF on TF-IDF (scikit-learn) with top words, share, mean sentiment and rating, and the 3 most representative reviews per topic.
+- **Keyword search** (all terms must match) and a sentiment and volume trend by day, week, month or quarter when dates exist.
+- **CSV export** with `sentiment`, `sentiment_label`, `topic` and `topic_label` per row, plus your original columns.
+- **Optional AI summary per topic:** paste an Anthropic (default `claude-sonnet-5-5`, cheap `claude-haiku-5-5`) or OpenAI key in the sidebar, or set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in Streamlit secrets. Without a key the button shows a message and nothing else changes. Keys are never stored.
+
+## Use cases
+
+- **Support or CX lead** with hundreds of reviews or tickets a week: see which themes move, how customers feel about price, quality, delivery and support, and work a short triage queue instead of reading everything.
+- **Product manager** prioritising a roadmap: rank topics by share and mean sentiment, with representative quotes.
+- **Researcher or analyst** exploring open-ended survey answers: topics, keyword search and a per-row export for further analysis.
+- **Churn and safety triage:** surface likely-to-churn and safety or legal reviews for human follow-up.
+
+Comparable commercial tools (MonkeyLearn, Thematic, Chattermill) are paid SaaS; this one is free and open.
 
 ## How it works
-`reviewinsights/` holds the logic (`textprep`, `terms`, `sentiment`, `topics`, `search`, `pipeline`, `data`, `llm`); `streamlit_app.py` is a thin UI. The original `text_mining.ipynb` (NLTK/spaCy walkthrough on toy text) is kept for reference and is not needed to run the app.
 
-## Metrics (reproduce: `python scripts/evaluate.py`, output in `data/metrics.json`)
+```mermaid
+flowchart LR
+  D["data.py: CSV or sample"] --> T["textprep.py: cleaning"]
+  T --> P["pipeline.py"]
+  P --> S["sentiment.py and sentiment_onnx.py"]
+  P --> TP["topics.py: NMF on TF-IDF"]
+  P --> TM["terms.py: words and n-grams"]
+  P --> A["aspects.py and risk.py"]
+  P --> AL["alerts.py and language.py"]
+  P --> SE["search.py"]
+  TP --> L["llm.py: optional summaries"]
+```
+
+`streamlit_app.py` is a thin UI over the `reviewinsights/` package. The original `text_mining.ipynb` (NLTK and spaCy walkthrough on toy text) is kept for reference and is not needed to run the app.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Open `http://localhost:8501`; the bundled 2,000-review sample loads by default.
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q -m "not network"
+ruff check .
+```
+
+One further test downloads the transformer model and is marked `network`; CI runs the offline set.
+
+### Deploy
+
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py) Manual: share.streamlit.io, select this repo, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. The transformer engine downloads its model from huggingface.co on first use (needs outbound access; VADER works without it). Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
+
+## Metrics
+
+Reproduce with `python scripts/evaluate.py` (output in `data/metrics.json`).
+
 Measured on the bundled sample: 2,000 Amazon product reviews, 400 per star rating.
+
 - VADER vs star ratings: Spearman rho 0.56 between compound score and stars. Positive (4-5 stars) vs negative (1-2 stars) classification accuracy 75.3% on the 1,600 non-3-star reviews (chance is 50%). Mean compound by star: 1: -0.14, 2: +0.04, 3: +0.22, 4: +0.57, 5: +0.67. VADER is weakest on 1-2 star reviews that use mild or sarcastic language.
 - Topic coherence (NPMI, document co-occurrence on the same corpus, top 10 words): k=3 0.014, k=4 0.054, k=5 0.031, k=6 -0.013, k=8 -0.081, k=10 -0.059. A random set of 10 frequent words scores about -0.40 (k=6 baseline), so topics are better than random but coherence is modest: short reviews on many product types give diffuse topics. Treat topics as exploration aids; k=4 to 5 scored best here.
 
-### Sentiment before -> after (reproduce: `python scripts/evaluate_sentiment.py`, `data/metrics_sentiment.json`)
+### Sentiment before and after
+
+Reproduce with `python scripts/evaluate_sentiment.py` (output in `data/metrics_sentiment.json`).
+
 Same 2,000-review sample, vs star ratings (positive 4-5 vs negative 1-2, 3-star excluded):
+
 | Engine | Binary accuracy | Spearman rho | CPU time, 2,000 reviews |
 |---|---|---|---|
 | VADER (before) | 75.3% | 0.56 | 2.6 s |
@@ -79,19 +124,19 @@ Aspect sentiment and theme alerts are covered by unit tests (synthetic data), no
 - Analysis uses up to 20,000 rows (random subsample beyond that).
 - AI summaries send topic words and 3 review excerpts to the provider you choose.
 
-## Tests
-`pip install -r requirements-dev.txt && python -m pytest -q -m "not network"` (21 tests plus 1 network test that downloads the transformer model) and `ruff check .`. CI runs the offline set.
+## Project structure
 
-## Run locally
+```text
+streamlit_app.py     Streamlit UI
+reviewinsights/      Logic: textprep, terms, sentiment, sentiment_onnx, topics, aspects,
+                     risk, alerts, language, search, pipeline, data, llm
+scripts/             evaluate.py, evaluate_sentiment.py (metrics reproduction)
+data/                Bundled sample reviews and metrics JSON
+tests/               Core, v2 and app tests
+docs/                Screenshots and DECISIONS.md
+text_mining.ipynb    Original NLTK/spaCy notebook (reference only)
 ```
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-python -m pytest              # add -m 'not network' to skip the model-download test
-ruff check .
-```
 
-## Deploy
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py) (one tap). Manual: share.streamlit.io: select this repo, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. The transformer engine downloads its model from huggingface.co on first use (needs outbound access; VADER works without it). Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
+## Data and licences
 
-## Data & licences
 `data/sample_reviews.csv` is a sample of [SetFit/amazon_reviews_multi_en](https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en) (Apache-2.0).
