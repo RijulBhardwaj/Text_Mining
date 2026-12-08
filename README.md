@@ -8,7 +8,7 @@
 
 **Turn a pile of customer reviews, survey answers or support tickets into themes and sentiment, with no API key.**
 
-[![CI](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml) [![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+[![CI](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RijulBhardwaj/text_mining/actions/workflows/ci.yml) [![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=main&mainModule=streamlit_app.py)
 
 </div>
 
@@ -86,7 +86,7 @@ One further test downloads the transformer model and is marked `network`; CI run
 
 ### Deploy
 
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py) Manual: share.streamlit.io, select this repo, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13. The transformer engine downloads its model from huggingface.co on first use (needs outbound access; VADER works without it). Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/text_mining&branch=main&mainModule=streamlit_app.py) Manual: share.streamlit.io, select this repo, branch `main`, main file `streamlit_app.py`, Python 3.13. The transformer engine downloads its model from huggingface.co on first use (needs outbound access; VADER works without it). Optionally add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under Secrets.
 
 ## Metrics
 
