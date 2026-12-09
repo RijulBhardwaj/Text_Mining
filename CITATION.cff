@@ -1,0 +1,23 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "Review Insights"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/Text_Mining"
+url: "https://github.com/RijulBhardwaj/Text_Mining"
+abstract: "Review Insights: Streamlit app that turns customer reviews, survey answers or support tickets into themes and sentiment with no API key, alongside the original text-mining notebook."
+keywords:
+  - "jupyter-notebook"
+  - "nlp"
+  - "nltk"
+  - "python"
+  - "scikit-learn"
+  - "sentiment-analysis"
+  - "spacy"
+  - "streamlit"
+  - "text-mining"
+  - "tf-idf"
