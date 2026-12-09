@@ -2,7 +2,7 @@
 cff-version: 1.2.0
 message: "If you use or reference this project, please cite it as below."
 type: software
-title: "Review Insights"
+title: "Text Mining"
 authors:
   - given-names: "Rijul"
     family-names: "Bhardwaj"
